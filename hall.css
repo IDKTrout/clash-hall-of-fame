@@ -41,18 +41,19 @@ main { flex: 1; outline: none; }
 .lead { padding-block: 40px 44px; }
 .lead p { margin-top: 18px; font-size: 1.15rem; color: var(--mist); }
 
-/* ---- The rafters: one banner per champion ---- */
-.rafters { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); row-gap: 34px; }
-.rafters { overflow-x: clip; }
-.rafters li { position: relative; padding: 0 9px; border-top: 10px solid var(--steel); }
-.rafters li:last-child::after { content: ""; position: absolute; top: -10px; left: 100%; width: 100vw; height: 10px; background: var(--steel); }
-.banner { position: relative; display: grid; grid-template-rows: auto 96px 1fr auto; gap: 14px; height: 100%; min-height: 330px; padding: 22px 14px 58px; text-align: center; text-decoration: none; background: var(--team, #3a4380); color: var(--ink, #fff); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 34px), 0 100%); transform-origin: top; }
+/* ---- The shelves: one per year, with a banner for each champion ---- */
+.shelves { display: grid; gap: 56px; overflow-x: clip; }
+.shelf { width: 100%; max-width: calc(var(--wide) + 48px); margin-inline: auto; padding-inline: 15px; }
+.shelf h2 { margin: 0; padding-inline: 9px; font-size: clamp(3.4rem, 8vw, 5.2rem); line-height: .8; }
+.rafters { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(170px, 100% / var(--most)), 1fr)); row-gap: 34px; margin-top: 10px; }
+.rafters li { position: relative; padding: 10px 9px 0; }
+.rafters li::before { content: ""; position: absolute; top: 0; left: -100vw; width: 200vw; height: 10px; background: var(--steel); } /* runs edge to edge */
+.banner { position: relative; display: grid; grid-template-rows: auto 96px 1fr; gap: 14px; height: 100%; min-height: 300px; padding: 22px 14px 58px; text-align: center; text-decoration: none; background: var(--team, #3a4380); color: var(--ink, #fff); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 34px), 0 100%); transform-origin: top; }
 .banner .event { font-stretch: 62%; font-weight: 600; font-size: 1.15rem; line-height: 1.1; }
 .banner .crest { display: grid; place-items: center; min-width: 0; }
 .banner .crest img { max-height: 96px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 2px 5px rgb(0 0 0 / .45)); }
 .banner .big { font-size: 2rem; align-self: center; overflow-wrap: break-word; }
 .banner .big.alone { grid-row: 2 / 4; font-size: 2.6rem; }
-.banner .year { font-stretch: 62%; font-weight: 600; font-size: 1.15rem; }
 .rafters li:focus-within { outline: 3px solid var(--brass); }
 .banner:focus-visible { outline: none; }
 .banner:hover .big { text-decoration: underline; text-decoration-thickness: 3px; }
@@ -143,9 +144,11 @@ main { flex: 1; outline: none; }
   nav { gap: 4px 14px; font-size: .92rem; }
   .top, .foot, .room { padding-inline: 16px; }
   .room { margin-top: 60px; }
+  .shelf { padding-inline: 10px; }
+  .shelf h2 { padding-inline: 6px; }
   .rafters { grid-template-columns: 1fr 1fr; }
-  .rafters li { padding: 0 6px; }
-  .banner { min-height: 290px; padding-inline: 8px; grid-template-rows: auto 76px 1fr auto; }
+  .rafters li { padding: 10px 6px 0; }
+  .banner { min-height: 260px; padding-inline: 8px; grid-template-rows: auto 76px 1fr; }
   .banner .crest img { max-height: 76px; }
   .banner .big { font-size: 1.65rem; }
   .banner .big.alone { font-size: 2rem; }

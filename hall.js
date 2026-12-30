@@ -168,9 +168,14 @@
     const logo = crest(c);
     return `<li><a class="banner" href="#/champion/${encodeURIComponent(c.code)}" style="${paint(c.color)}--i:${i}">
       <span class="event">${esc(c.event)}</span>${logo ? `<span class="crest"><img src="${esc(logo)}" alt=""></span>` : ""}
-      <span class="big${logo ? "" : " alone"}">${esc(teamName(c.winner))}</span><span class="year">${esc(c.year)}</span></a></li>`;
+      <span class="big${logo ? "" : " alone"}">${esc(teamName(c.winner))}</span></a></li>`;
   };
-  const rafters = (drop) => `<ul class="rafters${drop ? " drop" : ""}">${H.champions.map(banner).join("")}</ul>`;
+  // One shelf per year, newest first. Every shelf uses the fullest year's banner size, so they line up.
+  const shelves = (drop) => {
+    const years = [...new Set(H.champions.map((c) => c.year))].sort((a, b) => b - a);
+    const of = (y) => H.champions.filter((c) => c.year === y);
+    return `<div class="shelves${drop ? " drop" : ""}" style="--most:${Math.max(...years.map((y) => of(y).length))}">${years.map((y) => `<section class="shelf"><h2>${esc(y)}</h2><ul class="rafters">${of(y).map((c) => banner(c, H.champions.indexOf(c))).join("")}</ul></section>`).join("")}</div>`;
+  };
   const plaque = (p) => `<a class="plaque" href="#/inductee/${encodeURIComponent(p.key)}">${face(p.name, p.picture)}<span>
     <h3>${esc(p.name)}</h3><p class="won">Inducted ${esc(p.year)}${p.player && p.player.won.length ? `, ${count(p.player.won.length, "title", "titles")}` : ""}</p><p>${esc(p.reason)}</p></span></a>`;
   const nobodyYet = `<div class="awaiting"><strong>The first class hasn't been announced yet</strong>Inductees are chosen by the Clash team.</div>`;
@@ -189,7 +194,7 @@
   // ---------- pages ----------
   const PAGES = {
     home: () => ({ html: `<section class="room lead" style="margin-top:0"><h1>Hall of Fame</h1><p>${count(H.champions.length, "champion", "champions")} crowned since ${esc(H.champions[H.champions.length - 1].year)}. Every winning team hangs here in its own colors.</p></section>
-      ${rafters(true)}
+      ${shelves(true)}
       <section class="room"><h2>Inductees</h2><p class="quiet">Hand-picked by the Clash team for what they brought to Clash.</p>${H.inductees.length ? `<div class="plaques">${H.inductees.slice(0, 6).map(plaque).join("")}</div>` : nobodyYet}</section>
       <section class="room"><h2>Most titles</h2>${titles()}</section>` }),
 
@@ -208,7 +213,7 @@
         ${career.map(([game, t]) => `<section class="room"><h2>${esc(game)}</h2><dl class="facts"><div><dt>Maps</dt><dd>${show(t.maps)}</dd></div><div><dt>Kills</dt><dd>${show(t.kills)}</dd></div><div><dt>Assists</dt><dd>${show(t.assists)}</dd></div></dl></section>`).join("")}` };
     },
 
-    champions: () => ({ title: "Champions", html: `<section class="room lead" style="margin-top:0"><h1>Champions</h1><p>Pick a banner to see the team that won it.</p></section>${rafters(false)}<section class="room"><h2>Most titles</h2>${titles()}</section>` }),
+    champions: () => ({ title: "Champions", html: `<section class="room lead" style="margin-top:0"><h1>Champions</h1><p>Pick a banner to see the team that won it.</p></section>${shelves(false)}<section class="room"><h2>Most titles</h2>${titles()}</section>` }),
 
     champion: (code) => {
       const c = H.champions.find((x) => x.code === code);
