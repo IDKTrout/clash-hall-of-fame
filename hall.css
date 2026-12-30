@@ -42,12 +42,12 @@ main { flex: 1; outline: none; }
 .lead p { margin-top: 18px; font-size: 1.15rem; color: var(--mist); }
 
 /* ---- The shelves: one per year, with a banner for each champion ---- */
-.shelves { display: grid; gap: 56px; overflow-x: clip; }
+.shelves { display: grid; gap: 56px; }
 .shelf { width: 100%; max-width: calc(var(--wide) + 48px); margin-inline: auto; padding-inline: 15px; }
 .shelf h2 { margin: 0; padding-inline: 9px; font-size: clamp(3.4rem, 8vw, 5.2rem); line-height: .8; }
 .rafters { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(170px, 100% / var(--most)), 1fr)); row-gap: 34px; margin-top: 10px; }
 .rafters li { position: relative; padding: 10px 9px 0; }
-.rafters li::before { content: ""; position: absolute; top: 0; left: -100vw; width: 200vw; height: 10px; background: var(--steel); } /* runs edge to edge */
+.rafters li::before { content: ""; position: absolute; inset: 0 -1px auto 0; height: 10px; background: var(--steel); } /* the shelf, only as long as its banners */
 .banner { position: relative; display: grid; grid-template-rows: auto 96px 1fr; gap: 14px; height: 100%; min-height: 300px; padding: 22px 14px 58px; text-align: center; text-decoration: none; background: var(--team, #3a4380); color: var(--ink, #fff); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 34px), 0 100%); transform-origin: top; }
 .banner .event { font-stretch: 62%; font-weight: 600; font-size: 1.15rem; line-height: 1.1; }
 .banner .crest { display: grid; place-items: center; min-width: 0; }
