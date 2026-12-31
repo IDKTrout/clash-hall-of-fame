@@ -1,0 +1,27 @@
+# Keeps the picture shown with shared links the same as clashclassic.com's, which follows its home page picture.
+# Every half hour it checks whether that picture has changed, and if so runs "Deploy site".
+# It's separate from "Deploy site" on purpose: GitHub switches off timed workflows after 60 days
+# without changes to the repo, and that must never stop the site from publishing.
+name: Link preview
+
+on:
+  schedule:
+    - cron: "23,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write # to start "Deploy site"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish again if the picture changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(curl -fsS "https://clashclassic.com/?check=$GITHUB_RUN_ID" | grep -oP 'share-home\.jpg\?v=\K[a-z0-9]+')
+          live=$(curl -fsS "https://halloffame.clashclassic.com/?check=$GITHUB_RUN_ID" | grep -oP 'share-home\.jpg\?v=\K[a-z0-9]+' || true)
+          echo "Clash Classic picture: $now, Hall of Fame picture: $live"
+          if [ "$now" != "$live" ]; then gh workflow run deploy.yml --ref main -R "$GITHUB_REPOSITORY"; fi

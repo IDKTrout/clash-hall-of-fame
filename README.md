@@ -30,3 +30,7 @@ Titles, events played, career stats and records fill in by themselves for anyone
 | `CNAME` | The site's address |
 
 Every change to `main` publishes the site.
+
+## Link preview picture
+
+The picture shown when the link is shared is the same one clashclassic.com uses, which follows its home page picture. The **Link preview** job on GitHub checks every half hour and republishes the site if it changed. GitHub pauses that job after 60 days without changes to this project: to turn it back on, open **Actions → Link preview → Enable workflow**.

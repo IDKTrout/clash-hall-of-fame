@@ -31,6 +31,12 @@ jobs:
       - name: Stamp file versions
         run: sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" index.html
 
+      # The number tells Discord and others when the picture is new. If this can't finish, the site still publishes.
+      - name: Match the link preview picture to clashclassic.com
+        run: |
+          id=$(curl -fsS "https://clashclassic.com/?check=$GITHUB_RUN_ID" | grep -oP 'share-home\.jpg\?v=\K[a-z0-9]+') || id=saved
+          sed -i "s/share-home.jpg?v=home/share-home.jpg?v=$id/" index.html
+
       - name: Collect the site files
         run: |
           mkdir _site
